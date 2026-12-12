@@ -25,6 +25,9 @@ signed_result       resq 1
 section .text
 global main
 
+main:
+mov rbp, rsp   ; for SASM debugging
+
 ; load: memory -> register
 movzx rax, byte [byte_value]   ; zero-extend 8 bits
 movzx rbx, word [word_value]   ; zero-extend 16 bits
@@ -44,7 +47,7 @@ mov rax, r8   ; register -> register
 add rax, r9
 mov [sum_result], rax
 
-; substraction
+; subtraction
 mov rax, r8
 sub rax, r9
 mov [difference_result], rax
@@ -66,7 +69,6 @@ mov rax, [signed_number]
 add rax, [second_number]
 mov [signed_result], rax
 
-main:
-  mov rbp, rsp
-  xor eax, eax
+  
+  xor eax, eax   ; return 0
   ret
