@@ -39,6 +39,33 @@ mov [stored_word], bx
 mov [stored_dword], ecx
 mov [stored_qword], rdx
 
+; addition
+mov rax, r8   ; register -> register
+add rax, r9
+mov [sum_result], rax
+
+; substraction
+mov rax, r8
+sub rax, r9
+mov [difference_result], rax
+
+; signed multiplication
+mov rax, r8
+imul rax, r9
+mov [product_result], rax
+
+; unsigned division
+mov rax, r8
+xor edx, edx   ; clear high half of dividend
+div r9         ; RAX = quotient, RDX = remainder
+mov [quotient_result], rax
+mov [remainder_result], rdx
+
+; signed addition
+mov rax, [signed_number]
+add rax, [second_number]
+mov [signed_result], rax
+
 main:
   mov rbp, rsp
   xor eax, eax
